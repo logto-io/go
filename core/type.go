@@ -38,7 +38,7 @@ type UserInfoResponse struct {
 	PhoneNumber         string `json:"phone_number"`          // The user's phone number.
 	PhoneNumberVerified bool   `json:"phone_number_verified"` // Whether the user's phone number is verified.
 	CreatedAt           int64  `json:"created_at"`            // Time when the user was created, in milliseconds since the Unix epoch.
-	UpdatedAt           int64  `json:"updated_at"`            // Time when the user was last updated, in milliseconds since the Unix epoch.
+	UpdatedAt           int64  `json:"updated_at"`            // Time when the user was last updated, in seconds or milliseconds since the Unix epoch, depending on the tenant's OIDC conformance setting.
 	// The following claims are standard OIDC claims included in the `profile` scope.
 	// Logto only returns them when their values are not empty, so absent claims are
 	// left as zero values.
@@ -119,7 +119,7 @@ type IdTokenClaims struct {
 	PhoneNumber         string `json:"phone_number"`
 	PhoneNumberVerified bool   `json:"phone_number_verified"`
 	CreatedAt           int64  `json:"created_at"` // Time when the user was created, in milliseconds since the Unix epoch.
-	UpdatedAt           int64  `json:"updated_at"` // Time when the user was last updated, in milliseconds since the Unix epoch.
+	UpdatedAt           int64  `json:"updated_at"` // Time when the user was last updated, in seconds or milliseconds since the Unix epoch, depending on the tenant's OIDC conformance setting.
 	// The following claims are standard OIDC claims included in the `profile` scope.
 	// Logto only returns them when their values are not empty, so absent claims are
 	// left as zero values.
